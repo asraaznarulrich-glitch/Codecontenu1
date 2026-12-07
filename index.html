@@ -114,6 +114,69 @@ body.light .nav-links{background:#faf8f2}body.light .menu-btn{color:#302f2b}body
 body.light .section-title{background:linear-gradient(100deg,#39372f 0%,#a98b4b 52%,#8e999c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-card{max-width:460px;width:100%;margin:auto}.nav-links{background:#faf8f2}}
 @media(max-width:520px){.container{width:calc(100% - 34px)}#accueil{min-height:auto;padding-top:135px;padding-bottom:76px}.hero h1{font-size:clamp(2.65rem,13vw,3.7rem);letter-spacing:-2px}.hero-card{padding:24px}.project-visual{height:155px}.service-card{min-height:0}.contact-box{padding:24px;gap:28px}.theme-btn{font-size:.83rem;padding:8px 10px}}
+
+/* Nouvelle direction artistique : studio digital, contraste éditorial et accents cobalt */
+:root{--bg:#f7f8fa;--surface:#fff;--text:#171b25;--muted:#697181;--accent:#315ee8;--border:rgba(26,39,65,.13);--gradient:linear-gradient(115deg,#315ee8,#6c8cff 55%,#b5c5ff)}
+body,body.light{background:#f7f8fa;color:#171b25;background-image:radial-gradient(ellipse at 82% 8%,rgba(49,94,232,.09),transparent 31%),radial-gradient(ellipse at 8% 62%,rgba(198,208,226,.22),transparent 34%);font-family:Inter,"Segoe UI",Arial,sans-serif}
+body.light header,header{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(26,39,65,.1);box-shadow:0 8px 30px rgba(20,31,55,.045)}
+.logo span,.hero h1 span{background:linear-gradient(105deg,#315ee8,#7895ff 58%,#1e2c50);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links a{color:#626b7c}.nav-links a:hover{color:#315ee8}
+.theme-btn{border-radius:999px;background:#f1f4fb;border-color:#e1e6f0;color:#27334c}
+#accueil{min-height:92vh;background:transparent;padding-top:145px}
+.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:clamp(35px,6vw,90px)}
+.hero h1{font-size:clamp(3.1rem,7vw,6rem);letter-spacing:-4px;line-height:1.01;color:#171b25}
+.hero-role{color:#315ee8;font-weight:750}
+.availability{background:#edf8f1;border:1px solid #cdebd7;color:#267247}
+.availability:before{background:#28a45e;box-shadow:0 0 12px rgba(40,164,94,.3)}
+.btn{background:#315ee8;color:white;border:1px solid #315ee8;border-radius:999px;padding:14px 24px;box-shadow:0 9px 22px rgba(49,94,232,.16)}
+.btn:hover{background:#244ac0;box-shadow:0 13px 28px rgba(49,94,232,.23)}
+.btn-outline{background:transparent;color:#27334c;border-color:#cbd3e2;box-shadow:none}
+.hero-card{background:linear-gradient(150deg,#17223b,#26395e);color:#f6f8ff;border:1px solid rgba(255,255,255,.13);border-radius:30px;padding:34px;box-shadow:0 28px 70px rgba(18,31,58,.2)}
+.profile-photo-wrap{background:linear-gradient(135deg,#fff,#7895ff,#315ee8);box-shadow:0 14px 36px rgba(49,94,232,.24)}
+.profile-photo{border-color:#17223b}
+.code-lines{color:#e1e8fa}.blue{color:#9eb4ff}.green{color:#8de0b2}.orange{color:#f2d38a}
+#apropos,#competences{background:#eef1f6}
+.about-panel{background:linear-gradient(145deg,#1a2742,#2c416b);color:#fff;border:0;box-shadow:0 22px 48px rgba(22,35,63,.14)}
+.about-panel p,.about-text p{color:#697181}.about-panel p{color:#d0d9ed}.big-symbol{background:linear-gradient(120deg,#9db4ff,#fff);-webkit-background-clip:text;background-clip:text}
+.section-label{color:#315ee8;letter-spacing:2.5px}
+.section-title{background:none;color:#171b25;-webkit-text-fill-color:initial;letter-spacing:-1.7px}
+.section-description{color:#697181}
+.service-card{background:#fff;border:1px solid #e3e7ef;border-radius:20px;box-shadow:0 12px 32px rgba(24,39,70,.055)}
+.service-card:hover{border-color:#9aafff;box-shadow:0 20px 42px rgba(49,94,232,.1)}
+.service-icon{background:#eef2ff;border-radius:16px;color:#315ee8}
+.service-card p,.project-content p{color:#697181}
+#projets{background:#17223b;color:#fff;position:relative;overflow:hidden}
+#projets:before{content:"";position:absolute;width:420px;height:420px;right:-170px;top:-170px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 45px rgba(255,255,255,.018),0 0 0 90px rgba(255,255,255,.014);pointer-events:none}
+#projets .container{position:relative;z-index:1}
+#projets .section-title{color:#fff}
+#projets .section-description{color:#bdc8dc}
+#projets .section-label{color:#a9bbff}
+.projects-grid{gap:20px}
+.project{background:#fff;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.project:before{color:#f1d58b;text-shadow:0 0 12px rgba(241,213,139,.65)}
+.project-visual{height:170px;background:linear-gradient(135deg,#252e44,#6e5b35 54%,#d2b76e);color:#fff8e5}
+.project-content h3{color:#1b2231}
+.project-link{background:linear-gradient(110deg,#d7bd78,#f7eac4 55%,#c9ced2);color:#302819;border-radius:999px}
+#competences{background:#f0f2f6}
+.skill{background:#fff;border:1px solid #e0e5ef;box-shadow:0 8px 20px rgba(24,39,70,.045);border-radius:999px}
+.skill:hover{border-color:#9aafff;box-shadow:0 12px 25px rgba(49,94,232,.1)}
+.skill h3{color:#28334a}
+.contact-box{background:linear-gradient(135deg,#17223b,#26395e);border:0;border-radius:26px;box-shadow:0 22px 55px rgba(18,31,58,.16)}
+.contact-info h3,.contact-box .contact-info p{color:#fff}.contact-box .contact-info p{color:#c4cfe3}
+.contact-info a{color:#b9c9ff}
+input,textarea{background:#fff;border:1px solid #dce2ed;border-radius:12px;color:#171b25}
+input:focus,textarea:focus{border-color:#7895ff;box-shadow:0 0 0 3px rgba(120,149,255,.16)}
+.social-btn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);color:#fff!important}
+.social-btn:hover{background:rgba(255,255,255,.17);border-color:#9eb4ff}
+.copy-btn{color:#fff;border-color:rgba(255,255,255,.25)}
+footer{background:#111a2c;color:#aebbd1;border-color:rgba(255,255,255,.1)}
+.footer-nav a{color:#aebbd1}
+.whatsapp-float{box-shadow:0 10px 28px rgba(0,0,0,.22)}
+body.light .nav-links{background:#fff}body.light .nav-links a{color:#626b7c}body.light .menu-btn{color:#171b25}
+body.light .service-card{background:#fff}body.light .project{background:#fff}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-2.4px}.hero-card{max-width:520px}.nav-links{background:#fff}}
+@media(max-width:520px){.hero h1{font-size:clamp(2.8rem,13vw,4.2rem)}.hero-card{padding:25px}#projets{padding-top:82px;padding-bottom:82px}}
+
 </style>
 </head>
 <body>
