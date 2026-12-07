@@ -48,3 +48,23 @@ Pour afficher la photo de profil, placer le fichier image à l'emplacement `asse
 ---
 
 © Codecontenu — Tous droits réservés.
+
+## Assistant IA Codecontenu
+
+Le portfolio inclut un widget de discussion connecté à Gemini via un Cloudflare Worker. La clé Gemini reste stockée comme secret du Worker et n'est jamais incluse dans les fichiers publics du site.
+
+### Configuration requise
+
+Créer ces trois **Actions secrets** dans les paramètres du dépôt GitHub (`Settings → Secrets and variables → Actions`) :
+
+- `GEMINI_API_KEY` : clé API créée dans Google AI Studio.
+- `CLOUDFLARE_API_TOKEN` : jeton Cloudflare autorisé à déployer des Workers et à gérer leurs secrets.
+- `CLOUDFLARE_ACCOUNT_ID` : identifiant du compte Cloudflare.
+
+Après l'ajout des trois secrets, lancer le workflow **Deploy Codecontenu AI Worker** dans l'onglet Actions (ou pousser une modification dans `worker/`). Le workflow déploie le Worker `codecontenu-ai`, puis y ajoute la clé Gemini comme secret.
+
+Une fois le déploiement terminé, récupérer l'URL `https://codecontenu-ai.<sous-domaine>.workers.dev` affichée par Cloudflare et remplacer la valeur de `CODECONTENU_AI_ENDPOINT` dans le script de `index.html` (remplacer `YOUR_SUBDOMAIN` par le vrai sous-domaine). Le site GitHub Pages devra ensuite être redéployé.
+
+Le Worker autorise actuellement l'origine GitHub Pages par défaut : `https://asraaznarulrich-glitch.github.io`. Si le site utilise un domaine personnalisé ou un autre propriétaire GitHub, adapter `allowedOrigin` dans `worker/src/index.js`.
+
+**Sécurité :** ne jamais mettre la clé Gemini dans `index.html`, un fichier JavaScript public, ni dans un commit. Définir également des limites d'utilisation/quota dans Google AI Studio et une règle de limitation de débit Cloudflare avant une ouverture publique importante.
