@@ -50,7 +50,7 @@ section{padding:105px 0;scroll-margin-top:70px}.section-label{color:#ff83c7;font
 .availability:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
 .hero h1{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:900;line-height:1.08;letter-spacing:-3px;margin-bottom:18px}.hero-role{font-size:clamp(1.35rem,3vw,2rem);font-weight:800;min-height:1.6em;margin-bottom:18px!important;color:#ff9bd4}.typing-cursor{display:inline-block;width:3px;height:1em;margin-left:5px;vertical-align:-.12em;background:#55f3e3;animation:blink .8s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}.hero p{color:var(--muted);max-width:570px;font-size:1.08rem;margin-bottom:32px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px}.hero-card{background:linear-gradient(145deg,rgba(116,65,180,.38),rgba(20,19,53,.88) 55%,rgba(25,111,135,.3));border:1px solid rgba(255,255,255,.17);border-radius:26px;padding:28px;box-shadow:0 25px 70px rgba(0,0,0,.25);transform:rotate(2deg)}
-.code-top{display:flex;gap:7px;margin-bottom:25px}.code-top span{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.code-top span:nth-child(2){background:#ffd166}.code-top span:nth-child(3){background:#42e8c5}
+.profile-photo-wrap{width:176px;height:176px;margin:0 auto 25px;padding:5px;border-radius:50%;background:linear-gradient(135deg,#a855f7 0%,#ff4fa3 42%,#ff9b45 70%,#42e8f5 100%);box-shadow:0 12px 38px rgba(168,85,247,.28),0 0 0 5px rgba(255,255,255,.06)}.profile-photo{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 25%;border:4px solid #17132b}.code-top{display:flex;gap:7px;margin-bottom:25px}.code-top span{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.code-top span:nth-child(2){background:#ffd166}.code-top span:nth-child(3){background:#42e8c5}
 .code-lines{color:#b9c8dc;font-family:monospace;font-size:.9rem;line-height:2.2}.green{color:var(--accent)}.blue{color:#83a7ff}.orange{color:#ffbd75}
 #apropos,#competences{background:rgba(13,10,31,.64);backdrop-filter:blur(3px)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .about-panel{min-height:300px;border-radius:26px;padding:35px;background:linear-gradient(135deg,rgba(142,62,205,.38),rgba(27,29,75,.88),rgba(20,154,169,.25));border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--border);padding:25px 0;text-align:center;color
 @media(max-width:800px){.services-grid{grid-template-columns:1fr}.nav-actions{gap:8px}.hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}.hero-card{max-width:500px;transform:none}.skills-grid{grid-template-columns:repeat(2,1fr)}
 .nav-links{position:absolute;top:75px;left:0;width:100%;background:#0b1220;border-bottom:1px solid var(--border);display:none;flex-direction:column;gap:0;padding:10px 5%}
 .nav-links.open{display:flex}.nav-links a{display:block;padding:13px 0}.menu-btn{display:block}}
-@media(max-width:520px){.container{width:min(100% - 32px,1120px)}.nav-actions{display:flex;align-items:center;gap:8px}section{padding:80px 0}.hero h1{letter-spacing:-1.5px}.projects-grid{grid-template-columns:1fr}.contact-box{padding:25px}.about-stats{gap:20px}}
+@media(max-width:520px){.profile-photo-wrap{width:148px;height:148px}.container{width:min(100% - 32px,1120px)}.nav-actions{display:flex;align-items:center;gap:8px}section{padding:80px 0}.hero h1{letter-spacing:-1.5px}.projects-grid{grid-template-columns:1fr}.contact-box{padding:25px}.about-stats{gap:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.typing-cursor{display:none}}
 </style>
 </head>
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--border);padding:25px 0;text-align:center;color
 <p class="hero-role"><span id="typed-role">Développeur web</span><span class="typing-cursor" aria-hidden="true"></span></p>
 <p>Je conçois des sites web et des applications modernes qui donnent vie à vos idées et aident vos projets à grandir.</p>
 <div class="hero-actions"><a href="#projets" class="btn">Voir mes projets</a><a href="#contact" class="btn btn-outline">Me contacter</a></div></div>
-<div class="hero-card reveal"><div class="code-top"><span></span><span></span><span></span></div><div class="code-lines">
+<div class="hero-card reveal"><div class="profile-photo-wrap"><img class="profile-photo" src="assets/photo-profil.jpg" alt="Portrait de Codecontenu" width="180" height="240" fetchpriority="high"></div><div class="code-top"><span></span><span></span><span></span></div><div class="code-lines">
 <div><span class="blue">const</span> developer = {</div><div>&nbsp; name: <span class="green">"Codecontenu"</span>,</div><div>&nbsp; role: <span class="green">"Web Developer"</span>,</div><div>&nbsp; passion: <span class="orange">"Innovation"</span>,</div><div>&nbsp; creativity: <span class="orange">true</span>,</div><div>&nbsp; status: <span class="green">"Available"</span></div><div>};</div><br><div><span class="blue">function</span> <span class="green">buildFuture</span>() {</div><div>&nbsp; return <span class="orange">"Let's create!"</span>;</div><div>}</div></div></div>
 </div></section>
 <section id="apropos"><div class="container about-grid">
