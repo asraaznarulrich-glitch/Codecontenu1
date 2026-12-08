@@ -245,30 +245,6 @@ body:not(.light) footer{background:#141410!important}
 
 
 /* Assistant IA Codecontenu */
-.codecontenu-ai-launcher{position:fixed;right:26px;bottom:98px;z-index:1200;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(110deg,#987338,#d2b66e 48%,#9ba5a7);color:#211d14;font-weight:800;box-shadow:0 12px 34px rgba(66,52,24,.24);cursor:pointer;display:flex;align-items:center;gap:9px;transition:transform .2s,box-shadow .2s}
-.codecontenu-ai-launcher:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(66,52,24,.3)}
-.codecontenu-ai-panel{position:fixed;right:26px;bottom:158px;z-index:1201;width:min(390px,calc(100vw - 32px));height:min(540px,calc(100dvh - 190px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(169,143,83,.38);border-radius:22px;background:#fffefa;color:#292824;box-shadow:0 24px 80px rgba(35,30,20,.24)}
-.codecontenu-ai-panel.open{display:flex;animation:aiPanelIn .2s ease-out}
-@keyframes aiPanelIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.codecontenu-ai-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;background:linear-gradient(110deg,#f4ecd8,#fffefa 55%,#e8ebeb);border-bottom:1px solid rgba(169,143,83,.22)}
-.codecontenu-ai-brand{display:flex;align-items:center;gap:11px}.codecontenu-ai-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#a88949,#e2d1a1,#aab2b4);font-size:19px}
-.codecontenu-ai-head strong{display:block;font-size:.95rem}.codecontenu-ai-head small{color:#77746d;font-size:.75rem}
-.codecontenu-ai-close{border:0;background:transparent;color:#514b3e;font-size:1.5rem;cursor:pointer;padding:3px 8px}
-.codecontenu-ai-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(circle at 90% 0,rgba(221,210,180,.2),transparent 40%),#fffefa}
-.codecontenu-ai-message{max-width:88%;padding:11px 13px;border-radius:15px;font-size:.9rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.codecontenu-ai-message.bot{align-self:flex-start;background:#f1eee6;border:1px solid #e7e0d1;border-bottom-left-radius:5px}
-.codecontenu-ai-message.user{align-self:flex-end;background:#e9dfc7;border:1px solid #ddcda9;border-bottom-right-radius:5px}
-.codecontenu-ai-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 12px;background:#fffefa}
-.codecontenu-ai-quick button{border:1px solid #d8c99f;background:#fffefa;color:#68552b;border-radius:30px;padding:6px 10px;font-size:.76rem;cursor:pointer}
-.codecontenu-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e9e4d8;background:#fffefa}
-.codecontenu-ai-form input{min-width:0;flex:1;border:1px solid #ded8cb;border-radius:12px;padding:11px 12px;background:#fff;color:#292824;font:inherit;font-size:.9rem}
-.codecontenu-ai-form button{border:0;border-radius:12px;padding:0 15px;background:linear-gradient(110deg,#987338,#d2b66e 48%,#9ba5a7);color:#211d14;font-weight:800;cursor:pointer}
-.codecontenu-ai-form button:disabled{opacity:.55;cursor:wait}
-.codecontenu-ai-note{text-align:center;padding:0 12px 9px;color:#888174;font-size:.68rem;background:#fffefa}
-@media(max-width:560px){.codecontenu-ai-launcher{right:15px;bottom:88px;padding:12px 15px}.codecontenu-ai-panel{right:8px;bottom:145px;width:calc(100vw - 16px);height:min(560px,calc(100dvh - 165px))}}
-@media(prefers-reduced-motion:reduce){.codecontenu-ai-panel.open{animation:none}.codecontenu-ai-launcher{transition:none}}
-
-
 /* Bouton « Me contacter » : ton ivoire mat, contraste doux */
 .hero-actions .btn-outline{
   background:#e9e4d9;
@@ -349,26 +325,6 @@ body:not(.light) footer{background:#141410!important}
 </div></div></section>
 </main>
 <a class="whatsapp-float" href="https://wa.me/23560517623" target="_blank" rel="noopener noreferrer" aria-label="Contacter Codecontenu sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93a11.86 11.86 0 0 0-3.5-8.42ZM12.09 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.84 9.84 0 0 1 7 2.9 9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.08-.13-.27-.2-.57-.35Z"/></svg></a>
-<section class="codecontenu-ai-panel" id="codecontenu-ai-widget" aria-label="Assistant IA Codecontenu" aria-live="polite">
-  <div class="codecontenu-ai-head">
-    <div class="codecontenu-ai-brand"><span class="codecontenu-ai-mark" aria-hidden="true">✦</span><div><strong>helpCode</strong></div></div>
-    <button class="codecontenu-ai-close" id="codecontenu-ai-close" type="button" aria-label="Fermer l'assistant">×</button>
-  </div>
-  <div class="codecontenu-ai-messages" id="codecontenu-ai-messages">
-    <div class="codecontenu-ai-message bot">Bonjour ! 👋 Je suis l'assistant Codecontenu. Je peux vous présenter les services, les projets et répondre à vos questions.</div>
-  </div>
-  <div class="codecontenu-ai-quick">
-    <button type="button" data-ai-prompt="Quels services proposes-tu ?">Tes services</button>
-    <button type="button" data-ai-prompt="Présente-moi tes projets.">Tes projets</button>
-    <button type="button" data-ai-prompt="Comment demander un devis ?">Demander un devis</button>
-  </div>
-  <form class="codecontenu-ai-form" id="codecontenu-ai-form">
-    <input id="codecontenu-ai-input" type="text" maxlength="1200" placeholder="Écrivez votre question..." autocomplete="off" required aria-label="Votre message">
-    <button type="submit" aria-label="Envoyer le message">➤</button>
-  </form>
-  <div class="codecontenu-ai-note">Les réponses sont générées par IA et peuvent contenir des erreurs.</div>
-</section>
-<button class="codecontenu-ai-launcher" id="codecontenu-ai-launcher" type="button" aria-controls="codecontenu-ai-widget" aria-expanded="false"><span aria-hidden="true">✦</span> Poser une question</button>
 
 <footer><div class="container footer-content"><div>© <span id="year"></span> <strong>Codecontenu</strong>. Tous droits réservés.<br><small>Conçu avec passion et beaucoup de lignes de code.</small></div><nav class="footer-nav" aria-label="Navigation de pied de page"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></div></footer>
 <script>
@@ -442,84 +398,6 @@ const name=document.getElementById("name").value.trim(),email=document.getElemen
 if(!name||!email||!subject||!message){alert("Veuillez remplir tous les champs.");return;}
 const body="Nom : "+name+"\nEmail : "+email+"\n\nMessage :\n"+message;
 window.location.href="mailto:Codecontenuplus@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-});
-/* helpCode — connexion directe à Gemini depuis GitHub Pages.
-   ATTENTION : cette clé sera publique dans le code du site. */
-const GEMINI_API_KEY = "AQ.Ab8RN6JiuO3f80re2N-1QNM_h209ObVp1X-lHy8amOs45Ii2vg";
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1/interactions";
-const aiPanel=document.getElementById("codecontenu-ai-widget");
-const aiLauncher=document.getElementById("codecontenu-ai-launcher");
-const aiClose=document.getElementById("codecontenu-ai-close");
-const aiForm=document.getElementById("codecontenu-ai-form");
-const aiInput=document.getElementById("codecontenu-ai-input");
-const aiMessages=document.getElementById("codecontenu-ai-messages");
-const aiHistory=[];
-function aiAddMessage(content,role){
-  const bubble=document.createElement("div");
-  bubble.className="codecontenu-ai-message "+(role==="user"?"user":"bot");
-  bubble.textContent=content;
-  aiMessages.appendChild(bubble);
-  aiMessages.scrollTop=aiMessages.scrollHeight;
-  return bubble;
-}
-function aiToggle(open){
-  aiPanel.classList.toggle("open",open);
-  aiLauncher.setAttribute("aria-expanded",String(open));
-  if(open)aiInput.focus();
-}
-aiLauncher.addEventListener("click",()=>aiToggle(!aiPanel.classList.contains("open")));
-aiClose.addEventListener("click",()=>aiToggle(false));
-document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>{
-  aiInput.value=button.dataset.aiPrompt;
-  aiForm.requestSubmit();
-}));
-aiForm.addEventListener("submit",async event=>{
-  event.preventDefault();
-  const message=aiInput.value.trim();
-  if(!message)return;
-  aiInput.value="";
-  aiAddMessage(message,"user");
-  aiHistory.push({role:"user",content:message});
-  const pending=aiAddMessage("Je réfléchis…","bot");
-  const submit=aiForm.querySelector("button");
-  submit.disabled=true;
-  try{
-    if(!GEMINI_API_KEY||GEMINI_API_KEY==="COLLER_LA_CLE_GEMINI_ICI"){
-      throw new Error("La clé Gemini n'est pas encore renseignée dans index.html. Ajoutez-la dans la constante GEMINI_API_KEY.");
-    }
-    const conversation=aiHistory.slice(-8).map(item=>
-      (item.role==="assistant"?"helpCode":"Visiteur")+": "+item.content
-    ).join("\n\n");
-    const response=await fetch(GEMINI_API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_API_KEY},
-      body:JSON.stringify({
-        model:GEMINI_MODEL,
-        store:false,
-        system_instruction:"Tu es helpCode, l'assistant du portfolio Codecontenu. Réponds en français, de façon claire, chaleureuse et concise. Présente les services (site vitrine, boutique en ligne, application web), les projets affichés sur le portfolio et aide les visiteurs à demander un devis via WhatsApp au +23560517623 ou par e-mail à Codecontenuplus@gmail.com. Ne prétends pas connaître des informations qui ne figurent pas dans le portfolio. Si une question dépasse ce cadre, indique-le honnêtement.",
-        input:conversation,
-        generation_config:{temperature:0.65,max_output_tokens:700}
-      })
-    });
-    const data=await response.json();
-    const answer=data?.steps?.filter(step=>step.type==="model_output")
-      ?.flatMap(step=>step.content||[])
-      ?.filter(part=>part.type==="text")
-      ?.map(part=>part.text||"").join("\n").trim();
-    if(!response.ok||!answer){
-      const detail=data?.error?.message||"Gemini n'a pas renvoyé de réponse.";
-      throw new Error(detail);
-    }
-    pending.textContent=answer;
-    aiHistory.push({role:"assistant",content:answer});
-    aiHistory.splice(0,Math.max(0,aiHistory.length-8));
-  }catch(error){
-    pending.textContent=error.message||"Une erreur est survenue. Contactez-moi sur WhatsApp : +235 60517623.";
-  }finally{
-    submit.disabled=false;
-    aiMessages.scrollTop=aiMessages.scrollHeight;
-  }
 });
 
 </script>
