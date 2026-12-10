@@ -285,6 +285,61 @@ body:not(.light) footer{background:#141410!important}
   transform:translateY(-2px);
 }
 
+
+/* CODE CONTENU — nouvelle identité visuelle : bleu nuit, blanc et bleu électrique */
+:root{
+  --cc-ink:#101828;--cc-muted:#667085;--cc-blue:#2563eb;--cc-cyan:#06b6d4;
+  --cc-bg:#f6f8fc;--cc-card:#ffffff;--cc-line:#e4eaf3;
+}
+html{scroll-behavior:smooth}
+body,body.light{background:var(--cc-bg)!important;color:var(--cc-ink)!important}
+header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--cc-line)!important;box-shadow:0 8px 30px rgba(16,24,40,.06)!important;backdrop-filter:blur(16px)}
+.logo{color:var(--cc-ink)!important;font-weight:850!important}
+.logo span{color:var(--cc-blue)!important}
+.nav-links a{color:#475467!important}
+.nav-links a:hover{color:var(--cc-blue)!important}
+#accueil{background:radial-gradient(ellipse at 82% 24%,rgba(37,99,235,.13),transparent 34%),radial-gradient(ellipse at 12% 82%,rgba(6,182,212,.10),transparent 32%),linear-gradient(135deg,#f8fbff,#eef3fb)!important}
+.hero h1{color:#101828!important;letter-spacing:-.055em!important}
+.hero h1 span{background:linear-gradient(100deg,#2563eb,#06b6d4)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero-role,.section-label{color:var(--cc-blue)!important}
+.hero p,.section-description,.about-text p,.project-content p,.service-card p{color:var(--cc-muted)!important}
+.availability{background:#eaf2ff!important;color:#1d4ed8!important;border:1px solid #cfe0ff!important}
+.btn,.project-link{background:linear-gradient(110deg,#2563eb,#1678e8)!important;color:white!important;border:1px solid #2563eb!important;box-shadow:0 10px 24px rgba(37,99,235,.2)!important;border-radius:12px!important}
+.btn:hover,.project-link:hover{background:linear-gradient(110deg,#1d4ed8,#0891b2)!important;transform:translateY(-2px)}
+.btn-outline{background:#fff!important;color:#1d4ed8!important;border:1px solid #cbdaf5!important;box-shadow:none!important}
+.hero-card,.about-panel,.service-card,.project,.skill,.contact-box{background:#fff!important;border:1px solid var(--cc-line)!important;border-radius:22px!important;box-shadow:0 16px 42px rgba(16,24,40,.07)!important}
+.hero-card{border-top:4px solid var(--cc-blue)!important}
+.profile-photo-wrap{box-shadow:0 14px 32px rgba(37,99,235,.17)!important}
+section{background:transparent!important}
+#apropos,#competences{background:#eef3fa!important}
+.section-title{background:linear-gradient(100deg,#101828,#2563eb)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.service-card:hover,.project:hover,.skill:hover{border-color:#a9c5fa!important;box-shadow:0 22px 48px rgba(37,99,235,.12)!important;transform:translateY(-7px)!important}
+.service-icon{background:#eaf2ff!important;border-radius:15px!important}
+.project:before{color:#2563eb!important;text-shadow:none!important}
+.project-visual{background:linear-gradient(135deg,#101828,#1d4ed8 65%,#06b6d4)!important;color:#fff!important;border-radius:18px 18px 0 0!important}
+.skill{border-radius:16px!important}
+.skill h3,.project-content h3,.service-card h3,.about-panel h2,.contact-info h3{color:#101828!important}
+input,textarea{background:#fff!important;color:#101828!important;border:1px solid #d0d9e7!important;border-radius:12px!important}
+input:focus,textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important}
+.social-btn{background:#f8faff!important;color:#344054!important;border:1px solid var(--cc-line)!important;border-radius:12px!important}
+.social-btn:hover{color:#1d4ed8!important;border-color:#9bbcf8!important}
+footer{background:#101828!important;color:#cbd5e1!important;border-top:0!important}
+footer strong{color:#fff!important}
+footer a{color:#cbd5e1!important}
+.whatsapp-float{box-shadow:0 12px 28px rgba(22,163,74,.25)!important}
+body:not(.light){background:#0b1220!important;color:#e5edf8!important}
+body:not(.light) header{background:rgba(11,18,32,.93)!important;border-color:#243247!important}
+body:not(.light) .nav-links a,body:not(.light) .menu-btn{color:#d8e2f0!important}
+body:not(.light) #accueil{background:radial-gradient(ellipse at 80% 20%,rgba(37,99,235,.23),transparent 36%),linear-gradient(130deg,#0b1220,#111d33)!important}
+body:not(.light) #apropos,body:not(.light) #competences{background:#101b2d!important}
+body:not(.light) .hero h1,body:not(.light) .about-panel h2,body:not(.light) .contact-info h3,body:not(.light) .project-content h3,body:not(.light) .skill h3,body:not(.light) .service-card h3{color:#f4f7fb!important}
+body:not(.light) .hero p,body:not(.light) .about-text p,body:not(.light) .project-content p,body:not(.light) .service-card p{color:#aab8cc!important}
+body:not(.light) .hero-card,body:not(.light) .about-panel,body:not(.light) .service-card,body:not(.light) .project,body:not(.light) .skill,body:not(.light) .contact-box{background:#152238!important;border-color:#293b55!important}
+body:not(.light) input,body:not(.light) textarea{background:#0e192a!important;color:#f4f7fb!important;border-color:#34465f!important}
+body:not(.light) .social-btn{background:#1b2b43!important;color:#e5edf8!important;border-color:#34465f!important}
+body:not(.light) footer{background:#070d18!important}
+@media(max-width:800px){body.light .nav-links{background:#fff!important}body:not(.light) .nav-links{background:#101b2d!important}}
+
 </style>
 </head>
 <body class="light">
