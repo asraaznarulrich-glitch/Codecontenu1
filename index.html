@@ -396,15 +396,32 @@ body:not(.light) .social-btn{background:#202342!important;color:#eeecff!importan
 body:not(.light) footer{background:#080b18!important}
 @media(max-width:800px){body.light .nav-links{background:#fff!important}body:not(.light) .nav-links{background:#12152a!important}}
 
+
+/* Interactions JS : thème, progression et retour en haut */
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{width:42px;height:42px;border-radius:13px;border:1px solid #e2e1f3;background:#f4f2ff;color:#5547d6;font-size:21px;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
+.theme-toggle:hover{transform:translateY(-2px) rotate(-8deg);background:#e9e5ff}
+#scrollProgress{position:fixed;z-index:2000;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#6257e8,#8b5cf6,#16b8c8);box-shadow:0 0 12px rgba(98,87,232,.35)}
+#backToTop{position:fixed;z-index:1500;right:22px;bottom:24px;width:48px;height:48px;border:0;border-radius:16px;background:linear-gradient(135deg,#6257e8,#16aebd);color:#fff;font-size:25px;box-shadow:0 9px 24px rgba(98,87,232,.25);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:all .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-links a.active{color:#6257e8!important}
+.project{transform-style:preserve-3d;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+body:not(.light) .theme-toggle{background:#252344;color:#f1edff;border-color:#3b3965}
+body:not(.light) .nav-links a.active{color:#b8a9ff!important}
+@media(max-width:800px){.nav-actions{margin-left:auto}.theme-toggle{width:39px;height:39px}#backToTop{right:15px;bottom:17px}}
+@media(prefers-reduced-motion:reduce){.project{transform:none!important}}
+
 </style>
 </head>
 <body class="light">
+<div id="scrollProgress" aria-hidden="true"></div>
 <a class="skip-link" href="#contenu">Aller au contenu</a><canvas id="ambient-canvas" aria-hidden="true"></canvas><header><nav class="container">
 <a href="#accueil" class="logo">Code<span>contenu</span>.</a>
-<div class="nav-actions"><button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+<div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème sombre" title="Changer de thème">☾</button><button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button></div>
 <ul class="nav-links" id="navLinks">
 <li><a href="#accueil">Accueil</a></li><li><a href="#apropos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#projets">Projets</a></li><li><a href="#competences">Compétences</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav></header>
+<button id="backToTop" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
 <main id="contenu">
 <section id="accueil" class="hero"><div class="container hero-grid">
 <div class="reveal"><div class="availability">Disponible pour vos projets</div>
@@ -535,6 +552,75 @@ if(!name||!email||!subject||!message){alert("Veuillez remplir tous les champs.")
 const body="Nom : "+name+"\nEmail : "+email+"\n\nMessage :\n"+message;
 window.location.href="mailto:Codecontenuplus@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 });
+
+
+/* CODE CONTENU — interactions complémentaires */
+(()=>{
+  const body=document.body;
+  const themeBtn=document.getElementById("themeToggle");
+  const progress=document.getElementById("scrollProgress");
+  const topBtn=document.getElementById("backToTop");
+  const prefersDark=window.matchMedia("(prefers-color-scheme: dark)");
+  let savedTheme=null;
+  try{savedTheme=localStorage.getItem("cc-theme");}catch(e){}
+  const setTheme=(dark)=>{
+    body.classList.toggle("light",!dark);
+    if(themeBtn){
+      themeBtn.textContent=dark?"☀":"☾";
+      themeBtn.setAttribute("aria-label",dark?"Activer le thème clair":"Activer le thème sombre");
+      themeBtn.title=dark?"Passer au thème clair":"Passer au thème sombre";
+    }
+  };
+  setTheme(savedTheme?savedTheme==="dark":prefersDark.matches);
+  themeBtn?.addEventListener("click",()=>{
+    const dark=body.classList.contains("light");
+    setTheme(dark);
+    try{localStorage.setItem("cc-theme",dark?"dark":"light");}catch(e){}
+  });
+
+  let ticking=false;
+  const updateScroll=()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const ratio=max>0?window.scrollY/max:0;
+    if(progress)progress.style.width=(ratio*100)+"%";
+    topBtn?.classList.toggle("show",window.scrollY>420);
+    ticking=false;
+  };
+  window.addEventListener("scroll",()=>{
+    if(!ticking){window.requestAnimationFrame(updateScroll);ticking=true;}
+  },{passive:true});
+  updateScroll();
+  topBtn?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+  // Met en évidence la rubrique actuellement visible.
+  if("IntersectionObserver" in window){
+    const sections=[...document.querySelectorAll("main section[id]")];
+    const sectionObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          document.querySelectorAll(".nav-links a").forEach(a=>{
+            a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id);
+          });
+        }
+      });
+    },{rootMargin:"-35% 0px -55% 0px"});
+    sections.forEach(section=>sectionObserver.observe(section));
+  }
+
+  // Inclinaison légère des cartes projet sur ordinateur uniquement.
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".project").forEach(card=>{
+      card.addEventListener("pointermove",event=>{
+        const rect=card.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width;
+        const y=(event.clientY-rect.top)/rect.height;
+        card.style.transform="perspective(900px) rotateX("+((.5-y)*4)+"deg) rotateY("+((x-.5)*5)+"deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave",()=>{card.style.transform="";});
+    });
+  }
+})();
 
 </script>
 </body></html>
