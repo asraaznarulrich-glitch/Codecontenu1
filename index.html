@@ -411,6 +411,32 @@ body:not(.light) .nav-links a.active{color:#b8a9ff!important}
 @media(max-width:800px){.nav-actions{margin-left:auto}.theme-toggle{width:39px;height:39px}#backToTop{right:15px;bottom:17px}}
 @media(prefers-reduced-motion:reduce){.project{transform:none!important}}
 
+
+/* Portfolio vivant : filtres, aperçu modal, curseur et micro-interactions */
+.project-filters{display:flex;flex-wrap:wrap;gap:10px;margin:-18px 0 30px}
+.filter-btn{border:1px solid #dedff0;background:#fff;color:#555b70;border-radius:999px;padding:9px 17px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .22s}
+.filter-btn span{font-size:.72rem;opacity:.7;margin-left:5px}
+.filter-btn:hover,.filter-btn.active{background:#6257e8;color:#fff;border-color:#6257e8;box-shadow:0 7px 18px rgba(98,87,232,.2);transform:translateY(-2px)}
+.project.filtered-out{display:none}
+.project .quick-view{display:inline-flex;margin-top:10px;padding:8px 0;border:0;background:transparent;color:#6257e8;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
+.project .quick-view:hover{text-decoration:underline;text-underline-offset:4px}
+.project-modal{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.project-modal.open{opacity:1;visibility:visible}
+.modal-backdrop{position:absolute;inset:0;background:rgba(9,12,27,.72);backdrop-filter:blur(8px)}
+.modal-panel{position:relative;width:min(520px,100%);padding:38px;border-radius:26px;background:#fff;color:#17172f;box-shadow:0 30px 90px rgba(0,0,0,.3);transform:translateY(20px) scale(.97);transition:transform .28s}
+.project-modal.open .modal-panel{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;right:17px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#f0effb;color:#302f55;font-size:25px;cursor:pointer}
+.modal-kicker{color:#6257e8;font-size:.75rem;font-weight:900;letter-spacing:2px}
+.modal-panel h2{font-size:2rem;margin:12px 0}
+.modal-panel p{color:#62647c;margin-bottom:25px;line-height:1.8}
+body:not(.light) .filter-btn{background:#1b2038;color:#d8d8f0;border-color:#343957}
+body:not(.light) .filter-btn.active{background:#6257e8;color:#fff}
+body:not(.light) .modal-panel{background:#191d35;color:#f5f3ff}
+body:not(.light) .modal-panel p{color:#b8b6d2}
+body:not(.light) .modal-close{background:#292d4d;color:#fff}
+@media(max-width:520px){.project-filters{gap:7px}.filter-btn{padding:8px 12px;font-size:.82rem}.modal-panel{padding:30px 24px}}
+
+.pointer-halo{position:fixed;z-index:2500;left:0;top:0;width:24px;height:24px;border:1px solid rgba(98,87,232,.55);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:opacity .2s,width .2s,height .2s;box-shadow:0 0 22px rgba(98,87,232,.12)}.pointer-halo.visible{opacity:1}a:hover~.pointer-halo{width:38px;height:38px}
 </style>
 </head>
 <body class="light">
@@ -448,14 +474,30 @@ body:not(.light) .nav-links a.active{color:#b8a9ff!important}
 </div></div></section>
 <section id="projets"><div class="container"><div class="section-label">Portfolio</div><h2 class="section-title">Quelques projets</h2>
 <p class="section-description">Des idées transformées en produits numériques. Découvrez quelques réalisations et explorations.</p>
+<div class="project-filters" id="projectFilters" role="group" aria-label="Filtrer les projets">
+<button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Tous <span>06</span></button>
+<button class="filter-btn" type="button" data-filter="commerce" aria-pressed="false">Commerce</button>
+<button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Sites web</button>
+<button class="filter-btn" type="button" data-filter="app" aria-pressed="false">Applications</button>
+</div>
 <div class="projects-grid">
-<article class="project reveal"><div class="project-visual">AFRISTORE</div><div class="project-content"><h3>Afristore</h3><p>Une boutique en ligne pensée pour mettre en valeur des produits et faciliter les achats depuis une expérience simple et moderne.</p><a class="project-link" href="https://afristore.lovable.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
-<article class="project reveal"><div class="project-visual">TCHAD TECH</div><div class="project-content"><h3>Tchad-Tech</h3><p>Une vitrine dédiée à l'innovation et aux services technologiques, pour connecter les utilisateurs aux solutions numériques.</p><a class="project-link" href="https://tchad-tech.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
-<article class="project reveal"><div class="project-visual">ORBITACLE</div><div class="project-content"><h3>Orbitacle</h3><p>Une plateforme digitale qui rassemble des outils et des informations pour aider chacun à organiser ses projets et avancer plus efficacement.</p><a class="project-link" href="https://orbitacle.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
-<article class="project reveal"><div class="project-visual">LIVINGARCH</div><div class="project-content"><h3>Livingarch</h3><p>Un espace numérique consacré à l'architecture et à l'habitat, avec une présentation inspirante de concepts et de réalisations.</p><a class="project-link" href="https://livingarch.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
-<article class="project reveal"><div class="project-visual">LEFTSEND</div><div class="project-content"><h3>Leftsend</h3><p>Un service web conçu pour simplifier le partage et l'envoi de contenus ou de fichiers en quelques étapes.</p><a class="project-link" href="https://leftsend.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
-<article class="project reveal"><div class="project-visual">CONSULTANTS</div><div class="project-content"><h3>Consultants</h3><p>Une plateforme de présentation et de mise en relation avec des consultants et experts pour accompagner les organisations dans leurs besoins.</p><a class="project-link" href="https://consultants.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="commerce"><div class="project-visual">AFRISTORE</div><div class="project-content"><h3>Afristore</h3><p>Une boutique en ligne pensée pour mettre en valeur des produits et faciliter les achats depuis une expérience simple et moderne.</p><a class="project-link" href="https://afristore.lovable.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="web"><div class="project-visual">TCHAD TECH</div><div class="project-content"><h3>Tchad-Tech</h3><p>Une vitrine dédiée à l'innovation et aux services technologiques, pour connecter les utilisateurs aux solutions numériques.</p><a class="project-link" href="https://tchad-tech.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="app"><div class="project-visual">ORBITACLE</div><div class="project-content"><h3>Orbitacle</h3><p>Une plateforme digitale qui rassemble des outils et des informations pour aider chacun à organiser ses projets et avancer plus efficacement.</p><a class="project-link" href="https://orbitacle.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="web"><div class="project-visual">LIVINGARCH</div><div class="project-content"><h3>Livingarch</h3><p>Un espace numérique consacré à l'architecture et à l'habitat, avec une présentation inspirante de concepts et de réalisations.</p><a class="project-link" href="https://livingarch.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="app"><div class="project-visual">LEFTSEND</div><div class="project-content"><h3>Leftsend</h3><p>Un service web conçu pour simplifier le partage et l'envoi de contenus ou de fichiers en quelques étapes.</p><a class="project-link" href="https://leftsend.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
+<article class="project reveal" data-category="web"><div class="project-visual">CONSULTANTS</div><div class="project-content"><h3>Consultants</h3><p>Une plateforme de présentation et de mise en relation avec des consultants et experts pour accompagner les organisations dans leurs besoins.</p><a class="project-link" href="https://consultants.base44.app" target="_blank" rel="noopener noreferrer">Voir le projet ↗</a></div></article>
 </div></div></section>
+<div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-backdrop" data-modal-close></div>
+ <div class="modal-panel">
+  <button class="modal-close" type="button" aria-label="Fermer" data-modal-close>×</button>
+  <span class="modal-kicker">APERÇU DU PROJET</span>
+  <h2 id="modalTitle">Projet</h2>
+  <p id="modalDescription"></p>
+  <a id="modalVisit" class="btn" href="#" target="_blank" rel="noopener noreferrer">Visiter le projet ↗</a>
+ </div>
+</div>
 <section id="competences"><div class="container"><div class="section-label">Savoir-faire</div><h2 class="section-title">Mes compétences</h2><p class="section-description">Des compétences techniques et créatives pour donner vie à vos projets numériques.</p>
 <div class="skills-grid">
 <div class="skill reveal" style="--delay:0s"><span class="skill-icon">🌐</span><h3>HTML</h3></div>
@@ -620,6 +662,71 @@ window.location.href="mailto:Codecontenuplus@gmail.com?subject="+encodeURICompon
       card.addEventListener("pointerleave",()=>{card.style.transform="";});
     });
   }
+})();
+
+
+/* Interactions avancées CODE CONTENU */
+(()=>{
+ const cards=[...document.querySelectorAll(".project")];
+ const filters=[...document.querySelectorAll(".filter-btn")];
+ filters.forEach(btn=>btn.addEventListener("click",()=>{
+   const value=btn.dataset.filter;
+   filters.forEach(item=>{const active=item===btn;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+   cards.forEach((card,index)=>{
+     const show=value==="all"||card.dataset.category===value;
+     card.classList.toggle("filtered-out",!show);
+     if(show){card.animate([{opacity:0,transform:"translateY(18px) scale(.98)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:360,delay:(index%3)*55,easing:"cubic-bezier(.2,.8,.2,1)"});}
+   });
+ }));
+ const modal=document.getElementById("projectModal");
+ const title=document.getElementById("modalTitle");
+ const description=document.getElementById("modalDescription");
+ const visit=document.getElementById("modalVisit");
+ let previousFocus=null;
+ const close=()=>{
+   modal?.classList.remove("open");
+   modal?.setAttribute("aria-hidden","true");
+   document.body.style.overflow="";
+   previousFocus?.focus();
+ };
+ cards.forEach(card=>{
+   const content=card.querySelector(".project-content");
+   if(!content||content.querySelector(".quick-view"))return;
+   const quick=document.createElement("button");
+   quick.type="button";quick.className="quick-view";quick.textContent="Découvrir en détail →";
+   content.appendChild(quick);
+   quick.addEventListener("click",()=>{
+     previousFocus=quick;
+     title.textContent=content.querySelector("h3")?.textContent||"Projet CODE CONTENU";
+     description.textContent=content.querySelector("p")?.textContent||"Découvrez cette réalisation.";
+     visit.href=content.querySelector(".project-link")?.href||"#";
+     modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+     document.body.style.overflow="hidden";
+     modal.querySelector(".modal-close")?.focus();
+   });
+ });
+ modal?.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",close));
+ document.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&modal?.classList.contains("open"))close();
+ });
+ // Effet de pression sur les boutons et liens d'action.
+ document.querySelectorAll(".btn,.project-link,.social-btn").forEach(el=>{
+   el.addEventListener("pointerdown",()=>{el.style.transform="scale(.96)";});
+   ["pointerup","pointercancel","pointerleave"].forEach(type=>el.addEventListener(type,()=>{el.style.transform="";}));
+ });
+ // Petit halo qui suit le pointeur, uniquement sur les grands écrans.
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   const halo=document.createElement("div");
+   halo.className="pointer-halo";document.body.appendChild(halo);
+   let frame=0;
+   document.addEventListener("pointermove",e=>{
+     if(frame)return;
+     frame=requestAnimationFrame(()=>{
+       halo.style.left=e.clientX+"px";halo.style.top=e.clientY+"px";halo.classList.add("visible");frame=0;
+     });
+   },{passive:true});
+   document.addEventListener("pointerleave",()=>halo.classList.remove("visible"));
+ }
 })();
 
 </script>
