@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="CODE CONTENU accompagne les entrepreneurs et entreprises dans la création de sites web, boutiques en ligne et applications modernes au Tchad et à l'international.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f4f1e9">
+<meta name="theme-color" content="#111827">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="shortcut icon" href="./favicon.svg">
 <link rel="canonical" href="https://asraaznarulrich-glitch.github.io/Codecontenu1/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -339,6 +341,60 @@ body:not(.light) input,body:not(.light) textarea{background:#0e192a!important;co
 body:not(.light) .social-btn{background:#1b2b43!important;color:#e5edf8!important;border-color:#34465f!important}
 body:not(.light) footer{background:#070d18!important}
 @media(max-width:800px){body.light .nav-links{background:#fff!important}body:not(.light) .nav-links{background:#101b2d!important}}
+
+
+/* CODE CONTENU — finition visuelle indigo, violet et cyan */
+:root{
+  --cc-ink:#17172f;
+  --cc-muted:#62647c;
+  --cc-primary:#6257e8;
+  --cc-violet:#8b5cf6;
+  --cc-cyan:#16b8c8;
+  --cc-bg:#f7f7ff;
+  --cc-card:#ffffff;
+  --cc-line:#e7e6f5;
+}
+body,body.light{background:var(--cc-bg)!important;color:var(--cc-ink)!important}
+header{background:rgba(255,255,255,.94)!important;border-bottom-color:var(--cc-line)!important}
+.logo{color:#17172f!important}
+.logo span{color:var(--cc-primary)!important}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cc-primary)!important}
+#accueil{background:radial-gradient(ellipse at 82% 22%,rgba(139,92,246,.16),transparent 34%),radial-gradient(ellipse at 12% 82%,rgba(22,184,200,.12),transparent 33%),linear-gradient(135deg,#fbfaff,#f0f3ff)!important}
+.hero h1{color:#17172f!important}
+.hero h1 span{background:linear-gradient(100deg,#6257e8 0%,#8b5cf6 55%,#16b8c8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero-role,.section-label{color:#6257e8!important}
+.availability{background:#f0edff!important;color:#5547d6!important;border-color:#dcd5ff!important}
+.btn,.project-link{background:linear-gradient(110deg,#6257e8,#8059e9 62%,#16aebd)!important;color:#fff!important;border:1px solid #6257e8!important;box-shadow:0 9px 22px rgba(98,87,232,.19)!important}
+.btn:hover,.project-link:hover{background:linear-gradient(110deg,#5145d2,#6945d5 62%,#0e96a5)!important}
+.btn-outline{background:#fff!important;color:#5547d6!important;border:1px solid #d9d5f6!important}
+.hero-card,.about-panel,.service-card,.project,.skill,.contact-box{background:#fff!important;border:1px solid var(--cc-line)!important;box-shadow:0 15px 40px rgba(38,35,89,.065)!important}
+.hero-card{border-top:4px solid #6257e8!important}
+.profile-photo-wrap{background:linear-gradient(135deg,#6257e8,#a78bfa 55%,#16b8c8)!important;box-shadow:0 12px 30px rgba(98,87,232,.18)!important}
+#apropos,#competences{background:#f0effb!important}
+.section-title{background:linear-gradient(100deg,#17172f,#6257e8 58%,#16aebd)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.service-card:hover,.project:hover,.skill:hover{border-color:#c7bfff!important;box-shadow:0 21px 46px rgba(98,87,232,.12)!important}
+.service-icon{background:#f0edff!important;border:1px solid #e3ddff!important}
+.project:before{color:#8b5cf6!important}
+.project-visual{background:linear-gradient(135deg,#17172f 0%,#5145d2 58%,#16aebd 100%)!important}
+.skill h3,.project-content h3,.service-card h3,.about-panel h2,.contact-info h3{color:#222044!important}
+input,textarea{border-color:#dcdced!important}
+input:focus,textarea:focus{border-color:#6257e8!important;box-shadow:0 0 0 3px rgba(98,87,232,.12)!important}
+.social-btn{background:#fafaff!important;border-color:#e7e6f5!important}
+.social-btn:hover{color:#5547d6!important;border-color:#c7bfff!important}
+footer{background:#17172f!important;color:#d9d8f1!important}
+footer strong{color:#fff!important}
+body:not(.light){background:#0d1020!important;color:#f0efff!important}
+body:not(.light) header{background:rgba(13,16,32,.94)!important;border-color:#292846!important}
+body:not(.light) .nav-links a,body:not(.light) .menu-btn{color:#e4e2ff!important}
+body:not(.light) #accueil{background:radial-gradient(ellipse at 80% 20%,rgba(139,92,246,.22),transparent 36%),radial-gradient(ellipse at 12% 85%,rgba(22,184,200,.12),transparent 34%),linear-gradient(130deg,#0d1020,#171632)!important}
+body:not(.light) #apropos,body:not(.light) #competences{background:#12152a!important}
+body:not(.light) .hero h1,body:not(.light) .about-panel h2,body:not(.light) .contact-info h3,body:not(.light) .project-content h3,body:not(.light) .skill h3,body:not(.light) .service-card h3{color:#f5f3ff!important}
+body:not(.light) .hero p,body:not(.light) .about-text p,body:not(.light) .project-content p,body:not(.light) .service-card p{color:#b8b6d2!important}
+body:not(.light) .hero-card,body:not(.light) .about-panel,body:not(.light) .service-card,body:not(.light) .project,body:not(.light) .skill,body:not(.light) .contact-box{background:#1a1d36!important;border-color:#343457!important}
+body:not(.light) input,body:not(.light) textarea{background:#11142a!important;color:#f5f3ff!important;border-color:#38395c!important}
+body:not(.light) .social-btn{background:#202342!important;color:#eeecff!important;border-color:#38395c!important}
+body:not(.light) footer{background:#080b18!important}
+@media(max-width:800px){body.light .nav-links{background:#fff!important}body:not(.light) .nav-links{background:#12152a!important}}
 
 </style>
 </head>
